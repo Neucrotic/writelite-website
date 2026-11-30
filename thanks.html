@@ -81,6 +81,29 @@
         <a class="btn-download-free" data-wl-download="mac"     download onclick="handleDownloadClick(event, 'mac')">Download for macOS</a>
       </div>
 
+      <!-- ── FIRST LAUNCH ── -->
+      <!-- OS security-warning guide. Shown by renderFirstLaunch() on Mac and
+           Windows only (free and paid arrivals alike); hidden elsewhere. -->
+      <div class="first-launch" id="first-launch-mac" style="display:none">
+        <h3 class="first-launch-heading">First launch</h3>
+        <img class="first-launch-img" src="media/mac_accept.png"
+             alt="macOS Gatekeeper dialog asking whether to open WriteLite">
+        <p class="first-launch-text">
+          When you first open WriteLite, macOS will ask you to confirm. <br>
+          Click <strong>Open</strong>. You'll only see it once.
+        </p>
+      </div>
+
+      <div class="first-launch" id="first-launch-windows" style="display:none">
+        <h3 class="first-launch-heading">First launch</h3>
+        <img class="first-launch-img" src="media/windows_accept.png"
+             alt="Windows SmartScreen dialog with the Run anyway button">
+        <p class="first-launch-text">
+          When you first run WriteLite, Windows will warn you before it starts. <br>
+          Click <strong>Run anyway</strong>. You'll only see it once.
+        </p>
+      </div>
+
       <div class="thanks-brand" id="thanks-brand">
         <img src="media/wl_logo.svg" alt="WriteLite logo" width="30" height="30">
         <svg viewBox="0 0 116 26" width="116" height="26" aria-label="WriteLite">
@@ -174,6 +197,19 @@
     document.getElementById('fd-primary').style.display  = '';
   }
 
+  // ── FIRST LAUNCH GUIDE ─────────────────────────────────────────
+  // Security-warning guide, keyed to the visitor's machine, not to
+  // ?platform=. mac → mac variant, windows → windows variant,
+  // null (Linux / Android / unknown) → both stay hidden.
+  function renderFirstLaunch() {
+    var platform = WriteLite.detectPlatform();
+    if (platform === 'mac') {
+      document.getElementById('first-launch-mac').style.display = '';
+    } else if (platform === 'windows') {
+      document.getElementById('first-launch-windows').style.display = '';
+    }
+  }
+
   // ── MOBILE NAV ─────────────────────────────────────────────────
   function toggleMobileNav() {
     const burger  = document.getElementById('nav-burger');
@@ -207,6 +243,7 @@
   // Resolve platform + fade in on first load
   window.addEventListener('DOMContentLoaded', () => {
     renderThanks();
+    renderFirstLaunch();
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         document.querySelector('section.active').classList.add('visible');
