@@ -209,10 +209,34 @@
         <ul class="roadmap-list">
 
           <li class="roadmap-item">
-            <span class="roadmap-status is-planned">Planned</span>
+            <span class="roadmap-status is-planned">Building</span>
             <div>
-              <div class="roadmap-item-title">Session Goals</div>
-              <p class="roadmap-item-desc">Set a time or word count goal and track your progress in the status bar.</p>
+              <div class="roadmap-item-title">Split-Editor Mode</div>
+              <p class="roadmap-item-desc">Split the editor in two so two files can be viewed at once, or one file and one snippet. Panes are resizable.</p>
+            </div>
+          </li>
+
+          <li class="roadmap-item">
+            <span class="roadmap-status is-planned">Building</span>
+            <div>
+              <div class="roadmap-item-title">New Projects View</div>
+              <p class="roadmap-item-desc">Projects move out of the sidebar into a dedicated screen, with support for moving files between projects and jumping back into work. Still reachable from the tab rail.</p>
+            </div>
+          </li>
+
+          <li class="roadmap-item">
+            <span class="roadmap-status is-fixing">Fixing</span>
+            <div>
+              <div class="roadmap-item-title">Invisible Cursor on New Files</div>
+              <p class="roadmap-item-desc">A macOS-specific bug from a recent update. Typing still works and the cursor appears, but opening a new file feels off until you start.</p>
+            </div>
+          </li>
+
+          <li class="roadmap-item">
+            <span class="roadmap-status is-fixing">Fixing</span>
+            <div>
+              <div class="roadmap-item-title">Moving Files between Projects</div>
+              <p class="roadmap-item-desc">With the new layout, moving files between projects doesn't look right. A small right-click menu is on the way; the issue goes away entirely once the New Projects View ships.</p>
             </div>
           </li>
 
@@ -221,14 +245,6 @@
             <div>
               <div class="roadmap-item-title">Slow Loading for Giant Files</div>
               <p class="roadmap-item-desc">When loading or importing files that are 30,000+ words the app lags when loading or scrolling through the file.</p>
-            </div>
-          </li>
-
-          <li class="roadmap-item">
-            <span class="roadmap-status is-exploring">Exploring</span>
-            <div>
-              <div class="roadmap-item-title">Customizable UI</div>
-              <p class="roadmap-item-desc">Exploring a new way to make WriteLite feel like yours. The current UI feels stiff. I am exploring something I've not seen before. The idea is to make WriteLite "a page with flexible tools".</p>
             </div>
           </li>
 
@@ -260,8 +276,33 @@
         <h3 class="synopsis-section-title" id="patch-notes">Patch Notes</h3>
         <div class="patch-scroll">
 
-        <!-- ── v1.2.1 — 10 October 2026 ── -->
+        <!-- ── v1.3.0 — 30 November 2026 ── -->
         <details class="patch-block" open>
+          <summary class="patch-head">
+            <span class="patch-version">v1.3.0</span>
+            <span class="patch-caret" aria-hidden="true"></span>
+            <span class="patch-date">30 November 2026</span>
+          </summary>
+          <p class="patch-intro">
+            Session Goals and Snippets land in this release, with a new keybinds menu
+            and search across the sidebar.
+          </p>
+          <ul class="patch-list">
+            <li>Session Goals — set a word count or timed goal and watch your progress in the status bar.</li>
+            <li>Snippets — text you cut is saved as a snippet automatically. Tag snippets per project, filter them, and copy them into any file.</li>
+            <li>New keybinds menu, with a tab for the markdown guide — Command+; on Mac, Control+; on Windows. The guide is also available from the Help menu.</li>
+            <li>Search for projects and files directly in the sidebar.</li>
+            <li>Tab rail now switches between viewing Projects or Files in the sidebar.</li>
+            <li>File tree files are more compact.</li>
+            <li>The bug report modal is now an in-app form.</li>
+            <li>Project sorting removed.</li>
+            <li>Fixed the spellcheck bubble closing when the window was resized.</li>
+            <li>Fixed the sidebar pushing the page over.</li>
+          </ul>
+        </details>
+
+        <!-- ── v1.2.1 — 10 October 2026 ── -->
+        <details class="patch-block">
           <summary class="patch-head">
             <span class="patch-version">v1.2.1</span>
             <span class="patch-caret" aria-hidden="true"></span>
