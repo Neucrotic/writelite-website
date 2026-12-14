@@ -106,6 +106,7 @@
 
   function initFeedback() {
     if (sessionStorage.getItem(FEEDBACK_KEY)) {
+      selectedRating = parseInt(sessionStorage.getItem(FEEDBACK_KEY), 10);
       showFeedbackThanks(false);
       return;
     }
@@ -176,7 +177,7 @@
     })
     .catch(() => {})   // Fail silently — network errors still mark the session
     .finally(() => {
-      sessionStorage.setItem(FEEDBACK_KEY, '1');
+      sessionStorage.setItem(FEEDBACK_KEY, String(selectedRating));
       showFeedbackThanks(true);
     });
   }
