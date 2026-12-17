@@ -929,9 +929,9 @@
       .roadmap-teaser-title { font-size: 19px; }
     }
 
-    /* Home: Roadmap / Patch Notes / Community — 720px stack under About.
-       Scoped overrides so synopsis desktop height trick stays intact. */
-    .home-synopsis-stack {
+    /* Home: Patch Notes stack — 720px column under About, the same width as
+       the About sections so the text edges line up. */
+    .home-extras-stack {
       max-width: 720px;
       margin: 56px auto 0;
       padding-top: 48px;
@@ -941,20 +941,18 @@
       gap: 40px;
     }
 
-    .home-synopsis-stack .synopsis-patch {
-      height: auto;
-      min-height: 0;
-    }
-
-    .home-synopsis-stack .patch-scroll {
-      flex: none;
-      min-height: auto;
-      overflow: visible;
-      padding-right: 0;
+    .home-section-title {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--fg-1);
+      margin-bottom: 22px;
+      scroll-margin-top: calc(var(--nav-h) + 24px);
     }
 
     @media (max-width: 640px) {
-      .home-synopsis-stack { margin-top: 40px; padding-top: 36px; }
+      .home-extras-stack { margin-top: 40px; padding-top: 36px; }
     }
 
     /* ── SUPPORT ─────────────────────────────────── */
@@ -1377,131 +1375,13 @@
       font-family: var(--font-sans);
     }
 
-    /* ── SYNOPSIS PAGE ──────────────────────────── */
-    /* Wide two-row layout: percentage side margins, not a fixed max-width. */
-    .synopsis-page {
-      min-height: calc(100vh - var(--nav-h));
-      margin: 0 auto;
-      padding: 64px 5vw 40px;
-    }
-
-    .synopsis-page .page-heading { margin-bottom: 10px; }
-
+    /* Intro paragraph on the feedback page (legacy class name, still live) */
     .synopsis-intro {
       font-size: 15px;
       color: var(--fg-3);
       line-height: 1.9;
       font-family: var(--font-sans);
       margin-bottom: 8px;
-    }
-
-    /* Intro aligns to the Roadmap column (5fr of the 5fr/3fr band, 40px gap) */
-    .synopsis-page .synopsis-intro { max-width: calc(62.5% - 25px); }
-
-    /* Anchor targets clear the fixed nav when jumped to */
-    .synopsis-section-title { scroll-margin-top: calc(var(--nav-h) + 24px); }
-
-    /* Row 1 — roadmap / patch notes, ratio held at 5:3.
-       Default align-items (stretch) + the height:0 trick on .synopsis-patch
-       make the roadmap card the sole height authority for the row. */
-    .synopsis-band {
-      display: grid;
-      grid-template-columns: 3fr 5fr;
-      gap: 40px;
-      margin-top: 40px;
-    }
-
-    /* Row 2 — community (45%) / support (45%) */
-    .synopsis-row2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-      margin-top: 56px;
-      padding-top: 40px;
-      border-top: 1px solid var(--border);
-    }
-
-    .synopsis-section-title {
-      font-family: var(--font-mono);
-      font-size: 15px;
-      font-weight: 500;
-      letter-spacing: -0.01em;
-      color: var(--fg-1);
-      margin-bottom: 22px;
-    }
-
-    /* ── Section panels ── */
-    /* All four sections are cards. Roadmap + support (the forward-looking
-       pair) wear the amber-gradient treatment from the home download card;
-       patch notes + community sit back in quiet surface panels. */
-    .synopsis-roadmap,
-    .synopsis-patch,
-    .synopsis-community,
-    .synopsis-support {
-      position: relative;
-      overflow: hidden;
-      border-radius: 8px;
-      padding: 28px 30px;
-    }
-
-    /* ── Roadmap — amber card; gradient + glow pooling at the bottom-right ── */
-    .synopsis-roadmap {
-      border: 1px solid var(--accent-border);
-      background:
-        radial-gradient(120% 90% at 100% 100%, rgba(212,160,48,0.18), transparent 65%),
-        linear-gradient(315deg, var(--accent-muted) 0%, var(--surface) 55%);
-    }
-
-    /* ── Patch notes — top-right gradient, toned down; no edge bars,
-         no shadow. Tune the glow intensity (0.10) ── */
-    /* height: 0 keeps this card from contributing to the grid row's size —
-       the roadmap card alone sets the row height — while min-height: 100%
-       stretches it back to fill that height. Overflow scrolls in .patch-scroll. */
-    .synopsis-patch {
-      border: 1px solid var(--accent-border);
-      background:
-        radial-gradient(100% 80% at 100% 0%, rgba(212,160,48,0.10), transparent 60%),
-        linear-gradient(225deg, var(--accent-muted) 0%, var(--surface) 50%);
-      height: 0;
-      min-height: 100%;
-      display: flex;
-      flex-direction: column;
-    }
-    .synopsis-patch .synopsis-section-title { flex-shrink: 0; }
-
-    /* Scrollable version history under the pinned "Patch Notes" title */
-    .patch-scroll {
-      flex: 1;
-      min-height: 0;
-      overflow-y: auto;
-      padding-right: 12px;
-      scrollbar-width: thin;
-      scrollbar-color: var(--border-strong) transparent;
-    }
-    .patch-scroll::-webkit-scrollbar { width: 8px; }
-    .patch-scroll::-webkit-scrollbar-track { background: transparent; }
-    .patch-scroll::-webkit-scrollbar-thumb {
-      background: var(--border-strong);
-      border-radius: 4px;
-    }
-
-    /* ── Community + Support — mirrored side glows, as if lit from the gap
-         between them; toned down to match patch notes. Tune glow (0.10) ── */
-    .synopsis-community,
-    .synopsis-support {
-      border: 1px solid var(--accent-border);
-    }
-    /* Community sits on the left — lit from its bottom-right corner */
-    .synopsis-community {
-      background:
-        radial-gradient(100% 80% at 100% 100%, rgba(212,160,48,0.10), transparent 60%),
-        linear-gradient(315deg, var(--accent-muted) 0%, var(--surface) 50%);
-    }
-    /* Support sits on the right — lit from its bottom-left corner */
-    .synopsis-support {
-      background:
-        radial-gradient(100% 80% at 0% 100%, rgba(212,160,48,0.10), transparent 60%),
-        linear-gradient(45deg, var(--accent-muted) 0%, var(--surface) 50%);
     }
 
     /* ── Roadmap list ── */
@@ -1621,6 +1501,7 @@
       line-height: 1.6;
       font-family: var(--font-sans);
       margin-bottom: 10px;
+      text-align: justify;
     }
     .patch-list {
       list-style: none;
@@ -1635,6 +1516,7 @@
       color: var(--fg-3);
       line-height: 1.6;
       font-family: var(--font-sans);
+      text-align: justify;
     }
     .patch-list li::before {
       content: '>';
@@ -1642,82 +1524,6 @@
       left: 0;
       color: var(--accent);
       font-family: var(--font-mono);
-    }
-
-    /* ── Community intent ── */
-    .synopsis-community p {
-      font-size: 15px;
-      color: var(--fg-3);
-      line-height: 1.9;
-      margin-bottom: 14px;
-      font-family: var(--font-sans);
-    }
-    .synopsis-community p:last-child { margin-bottom: 0; }
-
-    .synopsis-community-links {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      margin-top: 28px;
-    }
-    .synopsis-community-link {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
-    /* neutralise the right-push .community-icon uses inside index's box */
-    .synopsis-community-links .community-icon {
-      margin-left: 0;
-    }
-    .synopsis-community-link-title {
-      font-size: 16px;
-      font-family: var(--font-mono);
-      color: var(--fg-3);
-      line-height: 1.4;
-    }
-
-    /* ── Support CTA copy — matches community text (panel styling shared above) ── */
-    .synopsis-support p {
-      font-size: 15px;
-      color: var(--fg-3);
-      line-height: 1.9;
-      margin-bottom: 14px;
-      font-family: var(--font-sans);
-    }
-    .synopsis-support p:last-of-type { margin-bottom: 18px; }
-    .synopsis-support-cta {
-      display: inline-block;
-      font-family: var(--font-sans);
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--accent);
-      text-decoration: none;
-      border-bottom: 1px solid var(--accent-border);
-      padding-bottom: 2px;
-      transition: border-color 0.15s ease;
-    }
-    .synopsis-support-cta:hover { border-color: var(--accent); }
-
-    /* Stack everything below 720px */
-    @media (max-width: 720px) {
-      .synopsis-page .synopsis-intro { max-width: none; }
-      .synopsis-band,
-      .synopsis-row2 { grid-template-columns: 1fr; gap: 32px; }
-      .synopsis-row2 { margin-top: 40px; padding-top: 32px; }
-      .synopsis-roadmap,
-      .synopsis-patch,
-      .synopsis-community,
-      .synopsis-support { padding: 22px 20px; }
-
-      /* Stacked cards: patch notes returns to natural height, no inner
-         scroll — collapsed versions keep it compact */
-      .synopsis-patch { height: auto; min-height: 0; }
-      .patch-scroll {
-        flex: none;
-        min-height: auto;
-        overflow: visible;
-        padding-right: 0;
-      }
     }
 
     /* ── FEEDBACK PAGE ───────────────────────────── */
@@ -1738,10 +1544,6 @@
     .feedback-page .about-premise {
       padding-bottom: 0;
       border-bottom: none;
-    }
-
-    .feedback-page .synopsis-community {
-      margin-top: 48px;
     }
 
     .feedback-field-label {
@@ -1962,7 +1764,6 @@
           "content";
       }
       .md-guide-row  { grid-template-columns: 1fr; gap: 6px; }
-      .synopsis-page { padding: 48px 24px 72px; }
       .feedback-page { padding: 48px 24px 72px; }
       .support-page  { padding: 48px 24px 72px; }
       .download-page { padding: 48px 24px 72px; }
