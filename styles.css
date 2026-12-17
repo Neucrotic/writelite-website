@@ -121,13 +121,13 @@
       border-radius: 3px;
       cursor: pointer;
       text-decoration: none;
-      transition: background 0.15s, border-color 0.15s;
+      transition: background 0.15s, color 0.15s;
       white-space: nowrap;
     }
 
     .nav-support:hover {
-      background: rgba(212,160,48,0.18);
-      border-color: rgba(212,160,48,0.55);
+      background: var(--accent);
+      color: #1a1200;
     }
 
     /* ── SECTION TRANSITIONS ─────────────────────── */
